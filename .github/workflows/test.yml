@@ -30,6 +30,8 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     environment: test
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}
