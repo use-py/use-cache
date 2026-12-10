@@ -17,7 +17,7 @@ redis = ["redis>=5.0.0"]
 memcached = ["aiomcache>=0.8.2"]
 dynamodb = ["aiobotocore>=2.13.1"]
 fastapi = ["fastapi", "starlette"]
-test = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0"]
+test = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "httpx>=0.23.0"]
 all = ["redis>=5.0.0", "aiomcache>=0.8.2", "aiobotocore>=2.13.1", "fastapi", "starlette"]
 
 [build-system]
