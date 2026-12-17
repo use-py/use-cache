@@ -6,7 +6,12 @@ backends (Redis, Memcached, DynamoDB, InMemory) and can be integrated with
 various frameworks including FastAPI.
 """
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError, version as _version
+
+try:
+    __version__ = _version("use-cache")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 # Core components
 from .manager import CacheManager
