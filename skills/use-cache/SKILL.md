@@ -7,7 +7,7 @@ description: "当需要用 use-cache 为 Python 函数或 FastAPI 路由加缓�
 
 # use-cache
 
-基准版本：**use-cache 0.2.0**（tag `0.2.0`，对应 2026-12-11 的 `main`）。Python 下限 **3.11**。
+基准版本：**use-cache 0.2.1**（tag `0.2.1`，对应 2026-12-17 的 `main`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml` 和 `tests/` 为准；README 中个别旧示例与 0.2.0 不一致，已在 Common pitfalls 标出。
 
 ## When to use / When not to use
@@ -37,7 +37,7 @@ pip install "use-cache[fastapi]"      # + fastapi、starlette，提供 FastAPI �
 pip install "use-cache[all]"          # redis + memcached + dynamodb + fastapi
 ```
 
-预期：`pip show use-cache` 显示 `0.2.0`；只装基础包且环境里没有 redis 时，`use_cache.RedisBackend` 不会被导出。
+预期：`pip show use-cache` 显示 `0.2.1`；只装基础包且环境里没有 redis 时，`use_cache.RedisBackend` 不会被导出。
 
 | extra | 拉取的依赖 | 用途 |
 | --- | --- | --- |
@@ -369,7 +369,7 @@ uv run pytest -q
 ```bash
 # shell：安装发布版并检查公开 API
 uv venv /tmp/use-cache-skill-venv --python 3.11
-uv pip install --python /tmp/use-cache-skill-venv/bin/python "use-cache[all,test]==0.2.0"
+uv pip install --python /tmp/use-cache-skill-venv/bin/python "use-cache[all,test]==0.2.1"
 /tmp/use-cache-skill-venv/bin/python check_public_api.py
 ```
 
@@ -412,10 +412,10 @@ print(f"public API OK: {len(REQUIRED)} names")
 
 ## Version & compatibility
 
-- **基准**：`use-cache 0.2.0`（tag `0.2.0`，commit `cf779b0`，2026-12-11）；PyPI 元数据 `Requires-Python >=3.11`、MIT。
+- **基准**：`use-cache 0.2.1`（tag `0.2.1`，commit `9bd3ac9`，2026-12-17）；PyPI 元数据 `Requires-Python >=3.11`、MIT。
 - **Python 边界**：0.2.0 要求 `>=3.11`，classifiers 与 CI 覆盖 3.11/3.12；0.1.0 曾支持 `>=3.8`，升级到 0.2.0 前要先抬 Python 版本。
 - **依赖下限**：`typing-extensions>=4.1.0`；`redis>=5.0.0`；`aiomcache>=0.8.2`；`aiobotocore>=2.13.1`。FastAPI/starlette 未锁上限，本文件在仓库 `.venv`（FastAPI 0.163.2、starlette 1.3.1、redis 6.4.0、Python 3.11.15）和隔离 venv（FastAPI 0.167.0、starlette 1.10.0、redis 8.2.0）上各跑通一次。
 - **FastAPI 兼容风险**：集成依赖 `fastapi.dependencies.utils` 的 `get_typed_signature`/`get_typed_return_annotation` 和 `run_in_threadpool`，FastAPI 大版本升级可能破坏签名注入；对稳定性敏感时给 FastAPI 加上限。
-- **版本号陷阱**：0.2.0 包内 `use_cache.__version__` 仍写着 `0.1.0`；判断已安装版本请用 `importlib.metadata.version("use-cache")`，不要信 `__version__`。
+- **版本号**：0.2.1 起 `use_cache.__version__` 从已安装包元数据读取，与 `importlib.metadata.version("use-cache")` 一致；0.2.0 及更早的包内写死 `0.1.0`，遇到旧版本不要信 `__version__`。
 - **API 稳定性**：项目仍是 0.x，minor 版本可能承载 breaking change（0.2.0 已抬 Python 下限）；建议约束为 `use-cache>=0.2,<0.3`。
 - **发布边界**：`skills/use-cache/SKILL.md` 只存在于仓库，不会进入 wheel；wheel 只包含 `use_cache/` 包。
